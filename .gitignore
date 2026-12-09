@@ -22,7 +22,7 @@ next-env.d.ts
 
 # ambiente (i valori reali non si committano; .env.example sì)
 .env
-.env*.local
+.env.*
 !.env.example
 
 # log e debug
