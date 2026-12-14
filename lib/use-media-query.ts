@@ -28,3 +28,13 @@ export function useDesktopMotion(): boolean {
   const reduced = useMediaQuery(REDUCED_MOTION_QUERY);
   return desktop && !reduced;
 }
+
+/**
+ * Vero sotto 1024 px senza movimento ridotto. Lo usano solo neve e cuore allo scorrimento, portati sul mobile
+ * il 14/12/2026; gli altri effetti decorativi restano solo desktop (useDesktopMotion).
+ */
+export function useMobileMotion(): boolean {
+  const desktop = useMediaQuery(DESKTOP_QUERY);
+  const reduced = useMediaQuery(REDUCED_MOTION_QUERY);
+  return !desktop && !reduced;
+}

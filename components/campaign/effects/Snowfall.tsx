@@ -81,7 +81,7 @@ function makeSprites(): HTMLCanvasElement[] {
 /**
  * Neve che scende sulla pagina: cristalli a sei punte che ruotano piano, di misure diverse, piu' qualche fiocco
  * rotondo piccolo per dare profondita'. Un solo canvas fisso, nessun clic intercettato, sotto la testata; si ferma
- * quando la scheda non e' visibile. Montato solo da SeasonalEffects (desktop, senza movimento ridotto).
+ * quando la scheda non e' visibile. Montato solo da SeasonalEffects (desktop e mobile, senza movimento ridotto).
  */
 export function Snowfall() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -123,7 +123,9 @@ export function Snowfall() {
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(Math.min(90, Math.max(36, width / 20)));
+      // Da 1024 px vale width / 20 (il minimo non scatta). Il minimo basso tiene sul telefono la stessa densita'
+      // del desktop: circa 20 fiocchi a 390 px.
+      const count = Math.round(Math.min(90, Math.max(18, width / 20)));
       flakes = flakes.slice(0, count);
       while (flakes.length < count) flakes.push(spawn(true));
     };
