@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import flyersJson from "../../content/flyers.json";
 import loyaltyJson from "../../content/loyalty.json";
 import { FlyerSchema, LoyaltyProgramSchema, type Flyer } from "../content/schemas";
-import { archivedFlyers, flyersForHome, homeFlyer } from "../flyers";
+import { archivedFlyers, flyersForHome, formatDateRangeIt, homeFlyer } from "../flyers";
 import { isLoyaltyFilled } from "../loyalty";
 
 const d = (iso: string) => new Date(`${iso}T12:00:00Z`);
@@ -43,15 +43,21 @@ describe("volantino in home: quale mostrare", () => {
     expect(archivedFlyers(all, d("2026-11-25")).map((f) => f.id)).toContain("sesto-ottobre-2026");
     expect(archivedFlyers(all, d("2026-12-12")).map((f) => f.id)).toContain("natale-2026");
   });
-  it("unisce fronte e retro di Natale in un solo volantino di Prato e Sesto, dal 16 dicembre", () => {
+  it("unisce fronte e retro di Natale in un solo volantino, dal 16 dicembre, senza frase sui negozi", () => {
     const all = FlyerSchema.array().parse(flyersJson);
     const buffet = all.find((f) => f.id === "natale-buffet-2026")!;
     expect(buffet.pagine).toHaveLength(2);
-    expect(buffet.negozi).toEqual(["prato", "sesto-fiorentino"]);
+    expect(buffet.negozi).toBe("tutti");
+    expect(buffet.mostraNegozi).toBe(false);
     expect(homeFlyer(all, new Date("2026-12-15T22:59:59Z"))?.status).toBe("upcoming");
     expect(homeFlyer(all, new Date("2026-12-15T23:00:00Z"))).toMatchObject({ status: "current", flyer: { id: "natale-buffet-2026" } });
-    expect(homeFlyer(all, new Date("2026-12-25T23:00:00Z"))).toBeNull();
-    expect(archivedFlyers(all, d("2026-12-26")).map((f) => f.id)).toContain("natale-buffet-2026");
+    // Il volantino stampa solo «dal 16 dicembre»: nessuna fine inventata, resta in corso finché non se ne aggiunge una.
+    expect(buffet.validoAl).toBeNull();
+    expect(formatDateRangeIt(buffet.validoDal, buffet.validoAl)).toBe("dal 16 dicembre 2026");
+    expect(homeFlyer(all, d("2026-12-31"))).toMatchObject({ status: "current", flyer: { id: "natale-buffet-2026" } });
+    expect(archivedFlyers(all, d("2026-12-31")).map((f) => f.id)).not.toContain("natale-buffet-2026");
+    expect(homeFlyer([{ ...buffet, validoAl: "2026-12-24" }], d("2026-12-25"))).toBeNull();
+    expect(() => FlyerSchema.parse({ ...buffet, validoDal: null })).toThrow();
   });
   it("non prolunga le offerte e non ripropone ottobre dopo un'edizione successiva", () => {
     const october = fl("ottobre", "2026-10-23", "2026-11-01", { inPrimoPiano: true });

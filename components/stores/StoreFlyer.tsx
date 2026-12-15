@@ -45,7 +45,7 @@ export function StoreFlyer({ flyers, storeId, stores, buildDate, copy, flyerCopy
           </h2>
           <p className="mt-1 text-xl font-extrabold leading-tight text-brand-blue-900">{flyer.titolo}</p>
           <p className="mt-1 text-sm font-semibold text-ink">{dates.charAt(0).toUpperCase() + dates.slice(1)}</p>
-          <p className="text-sm text-muted">{names ? flyerCopy.soloNegozi.replace("{negozi}", names) : flyerCopy.tuttiINegozi}</p>
+          {flyer.mostraNegozi !== false && <p className="text-sm text-muted">{names ? flyerCopy.soloNegozi.replace("{negozi}", names) : flyerCopy.tuttiINegozi}</p>}
           {status === "latest" && <p className="mt-1 text-sm text-brand-blue-800">{flyerCopy.testoUltimo}</p>}
           {upcoming && <p className="mt-1 text-sm text-brand-blue-800">{flyerCopy.avvisoAnteprima}</p>}
           <Button href="/offerte/" size="sm" className="mt-3">

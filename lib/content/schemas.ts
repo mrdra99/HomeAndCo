@@ -282,13 +282,16 @@ export const FlyerSchema = z
     /** Ultima edizione ufficiale da tenere consultabile fino alla successiva, senza prorogare le offerte. */
     inPrimoPiano: z.boolean().optional(),
     negozi: z.union([z.literal("tutti"), z.array(z.string())]),
+    /** Se false, nessuna frase sui negozi («Vale a…», «Vale in tutti i negozi»): lo dice già il volantino. */
+    mostraNegozi: z.boolean().optional(),
     pagine: z.array(ImageSchema).default([]),
     pdf: z.string().nullable().default(null),
     pdfDimensione: z.string().optional(),
     copertina: ImageSchema,
     provvisorio,
   })
-  .refine((f) => f.validoDal && f.validoAl ? f.validoDal <= f.validoAl : f.archiviato === true && !f.validoDal && !f.validoAl, {
+  // Senza validoAl il volantino vale da validoDal finché non si aggiunge una fine: si usa quando la fine non è stampata.
+  .refine((f) => f.validoDal ? !f.validoAl || f.validoDal <= f.validoAl : f.archiviato === true && !f.validoAl, {
     message: "validoDal deve essere <= validoAl",
     path: ["validoAl"],
   });

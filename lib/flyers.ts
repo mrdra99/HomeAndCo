@@ -23,9 +23,11 @@ export function formatDateIt(iso: string | null): string {
 /**
  * Intervallo in italiano:
  * "dal 1 al 31 ottobre 2026" | "dal 27 novembre 2026 al 6 gennaio 2027" | "il 5 ottobre 2026"
+ * | "dal 16 dicembre 2026" (fine non indicata)
  */
 export function formatDateRangeIt(dal: string | null, al: string | null): string {
-  if (!dal || !al) return "Date non indicate";
+  if (!dal) return "Date non indicate";
+  if (!al) return `dal ${formatDateIt(dal)}`;
   if (dal === al) return `il ${formatDateIt(dal)}`;
   const a = parts(dal);
   const b = parts(al);
@@ -36,7 +38,7 @@ export function formatDateRangeIt(dal: string | null, al: string | null): string
 
 function isFlyerCurrent(f: Flyer, date: Date = new Date()): boolean {
   const t = toIsoDate(date);
-  return !f.archiviato && Boolean(f.validoDal && f.validoAl && f.validoDal <= t && t <= f.validoAl);
+  return !f.archiviato && Boolean(f.validoDal && f.validoDal <= t && (!f.validoAl || t <= f.validoAl));
 }
 
 export function isFlyerUpcoming(f: Flyer, date: Date = new Date()): boolean {

@@ -790,7 +790,7 @@
       "sha256": "bf5e8c5aa37d3bbfcb49fb5c38d2fdcd29a10800095e5088d82bbe71dabbc60b",
       "pages": 2,
       "originalSha256": "dfc01015c3f4c44dbe5b5d680ea2a3fda2c2f7d08ff7c1546a0f978195420142 (fronte), cf153d68705142146e414575c731011cead129dfb908260dac368870f38a2dbb (retro)",
-      "note": "Il volantino stampa solo «dal 16 dicembre» per lo sconto e «il 19 dicembre» per il buffet: la fine al 25 dicembre è provvisoria, allineata alla fine del tema Natale, da confermare con il cliente."
+      "note": "Il volantino stampa solo «dal 16 dicembre» per lo sconto e «il 19 dicembre» per il buffet: su indicazione del titolare il sito mostra solo «dal 16 dicembre», senza data di fine (validoAl null): il volantino resta in corso finché non si aggiunge una fine."
     }
   ]
 }

@@ -36,7 +36,7 @@ export function FlyerHero({ flyer, status, stores, copy, className }: Props) {
         <div className="col-start-1 row-start-1 sm:self-end">
           <span className="inline-block rounded-md bg-white px-2 py-0.5 text-sm font-extrabold text-brand-magenta-700">{state}</span>
           <h1 className="mt-3 text-[clamp(1.5rem,6.4vw,2.1rem)] leading-[1.05] text-white sm:text-[clamp(2.1rem,3.3vw,3.25rem)]">{flyer.titolo}</h1>
-          <p className="mt-3 text-base font-semibold sm:text-lg">{names ? copy.soloNegozi.replace("{negozi}", names) : copy.tuttiINegozi}</p>
+          {flyer.mostraNegozi !== false && <p className="mt-3 text-base font-semibold sm:text-lg">{names ? copy.soloNegozi.replace("{negozi}", names) : copy.tuttiINegozi}</p>}
           {upcoming && <p className="mt-1 hidden max-w-md text-base text-white/95 sm:block">{copy.avvisoAnteprima}</p>}
         </div>
         <Link

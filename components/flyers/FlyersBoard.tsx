@@ -39,7 +39,7 @@ function storesLabel(f: Flyer, names: Record<string, string>, t: StoresCopy): st
 
 /** Date di validita' in italiano; per i fogli senza date stampate, il periodo scritto nel contenuto. */
 function datesLabel(f: Flyer): string {
-  const text = f.validoDal && f.validoAl ? formatDateRangeIt(f.validoDal, f.validoAl) : (f.periodo ?? "");
+  const text = f.validoDal ? formatDateRangeIt(f.validoDal, f.validoAl) : (f.periodo ?? "");
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
@@ -193,10 +193,12 @@ export function FlyersBoard({ flyers, buildDate, storeNames, social, whatsappHre
                         <dt className="text-xs font-semibold text-muted">{copy.scheda.validita}</dt>
                         <dd className="font-extrabold leading-snug text-brand-blue-900">{datesLabel(selected)}</dd>
                       </div>
-                      <div>
-                        <dt className="text-xs font-semibold text-muted">{copy.scheda.negozi}</dt>
-                        <dd className="font-extrabold leading-snug text-brand-blue-900">{storesLabel(selected, storeNames, ended ? copy.negoziConclusi : copy.negozi)}</dd>
-                      </div>
+                      {selected.mostraNegozi !== false && (
+                        <div>
+                          <dt className="text-xs font-semibold text-muted">{copy.scheda.negozi}</dt>
+                          <dd className="font-extrabold leading-snug text-brand-blue-900">{storesLabel(selected, storeNames, ended ? copy.negoziConclusi : copy.negozi)}</dd>
+                        </div>
+                      )}
                     </div>
                   </dl>
                 )}
@@ -204,10 +206,12 @@ export function FlyersBoard({ flyers, buildDate, storeNames, social, whatsappHre
                   <Icon name="calendar" size={22} className="text-brand-magenta-700" />
                   <span>{datesLabel(selected)}</span>
                 </p>
-                <p className={cn("mt-3 flex items-center gap-2 font-semibold text-brand-blue-800", copy.scheda && "max-lg:hidden")}>
-                  <Icon name="map-pin" size={20} className="shrink-0 text-brand-magenta-700" />
-                  {storesLabel(selected, storeNames, ended ? copy.negoziConclusi : copy.negozi)}
-                </p>
+                {selected.mostraNegozi !== false && (
+                  <p className={cn("mt-3 flex items-center gap-2 font-semibold text-brand-blue-800", copy.scheda && "max-lg:hidden")}>
+                    <Icon name="map-pin" size={20} className="shrink-0 text-brand-magenta-700" />
+                    {storesLabel(selected, storeNames, ended ? copy.negoziConclusi : copy.negozi)}
+                  </p>
+                )}
                 <p className="mt-3 max-w-xl text-base text-ink">
                   {ended
                     ? copy.visore.concluso.replace("{date}", datesLabel(selected))
@@ -251,10 +255,12 @@ export function FlyersBoard({ flyers, buildDate, storeNames, social, whatsappHre
                     <dt className="text-sm font-semibold text-muted">{copy.scheda.validita}</dt>
                     <dd className="text-lg font-extrabold leading-snug text-brand-blue-900">{datesLabel(selected)}</dd>
                   </div>
-                  <div>
-                    <dt className="text-sm font-semibold text-muted">{copy.scheda.negozi}</dt>
-                    <dd className="text-lg font-extrabold leading-snug text-brand-blue-900">{storesLabel(selected, storeNames, ended ? copy.negoziConclusi : copy.negozi)}</dd>
-                  </div>
+                  {selected.mostraNegozi !== false && (
+                    <div>
+                      <dt className="text-sm font-semibold text-muted">{copy.scheda.negozi}</dt>
+                      <dd className="text-lg font-extrabold leading-snug text-brand-blue-900">{storesLabel(selected, storeNames, ended ? copy.negoziConclusi : copy.negozi)}</dd>
+                    </div>
+                  )}
                   {selected.pdf && selected.pdfDimensione && (
                     <div>
                       <dt className="text-sm font-semibold text-muted">{copy.scheda.pdf}</dt>
@@ -352,7 +358,7 @@ export function FlyersBoard({ flyers, buildDate, storeNames, social, whatsappHre
                       <p className="w-fit rounded-md bg-brand-blue-900 px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide text-white">{copy.archivio.concluso}</p>
                       <h3 className="mt-1.5 !text-lg leading-tight text-brand-blue-900 lg:mt-2.5 lg:!text-2xl lg:!font-black">{f.titolo}</h3>
                       <p className="mt-1 text-sm font-semibold text-ink">{datesLabel(f)}</p>
-                      <p className="text-sm text-muted">{storesLabel(f, storeNames, copy.negoziConclusi)}</p>
+                      {f.mostraNegozi !== false && <p className="text-sm text-muted">{storesLabel(f, storeNames, copy.negoziConclusi)}</p>}
                       <div className="mt-auto flex flex-wrap gap-x-4 pt-2">
                         {f.pagine.length > 0 && (
                           <button
