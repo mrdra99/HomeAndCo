@@ -782,6 +782,15 @@
       "sha256": "951bb9c42864fbbcc15f6c7775b534b1526890abf7d1287ae39cf05777cbb400",
       "pages": 8,
       "originalSha256": "8989262c679979698426a22d0f4e6737a338140f4ba69196e02e8e82b12f0bd6"
+    },
+    {
+      "file": "/uploads/flyers/home-co-natale-buffet-2026.pdf",
+      "source": "Due PDF forniti dal cliente il 14 dicembre 2026 (A4 - HOME e CO Fronte NATALE.pdf, A4 - HOME e CO Retro NATALE.pdf), uniti in un solo volantino su richiesta del titolare: fronte pagina 1, retro pagina 2",
+      "kind": "PDF ottimizzato per il web con pagine raster a 2200 px di larghezza; originali conservati nei Download, contenuti e dimensioni delle pagine (A4 con abbondanza) invariati",
+      "sha256": "bf5e8c5aa37d3bbfcb49fb5c38d2fdcd29a10800095e5088d82bbe71dabbc60b",
+      "pages": 2,
+      "originalSha256": "dfc01015c3f4c44dbe5b5d680ea2a3fda2c2f7d08ff7c1546a0f978195420142 (fronte), cf153d68705142146e414575c731011cead129dfb908260dac368870f38a2dbb (retro)",
+      "note": "Il volantino stampa solo «dal 16 dicembre» per lo sconto e «il 19 dicembre» per il buffet: la fine al 25 dicembre è provvisoria, allineata alla fine del tema Natale, da confermare con il cliente."
     }
   ]
 }

@@ -125,7 +125,15 @@ describe("volantino nella pagina del negozio", () => {
       expect(storeFlyer(flyers, store.id, d("2026-11-25"))).toMatchObject({ status: "upcoming", flyer: { id: "natale-2026" } });
       expect(storeFlyer(flyers, store.id, d("2026-12-02"))).toMatchObject({ status: "current", flyer: { id: "natale-2026" } });
     }
-    for (const store of stores) expect(storeFlyer(flyers, store.id, d("2026-12-12"))).toBeNull();
+    expect(storeFlyer(flyers, "lucca", d("2026-12-12"))).toBeNull();
+  });
+  it("il volantino di Natale con sconto e buffet vale solo a Prato e Sesto Fiorentino", () => {
+    for (const id of ["prato", "sesto-fiorentino"]) {
+      expect(storeFlyer(flyers, id, d("2026-12-12"))).toMatchObject({ status: "upcoming", flyer: { id: "natale-buffet-2026" } });
+      expect(storeFlyer(flyers, id, d("2026-12-19"))).toMatchObject({ status: "current", flyer: { id: "natale-buffet-2026" } });
+      expect(storeFlyer(flyers, id, d("2026-12-26"))).toBeNull();
+    }
+    expect(storeFlyer(flyers, "lucca", d("2026-12-19"))).toBeNull();
   });
 });
 
@@ -138,7 +146,7 @@ describe("tabellone in home: blocco grande", () => {
   });
   it("nessun volantino utile: resta la campagna", () => {
     expect(boardMode([], d("2026-11-06"))).toBe("campaign");
-    expect(boardMode(flyers, d("2026-12-12"))).toBe("campaign");
+    expect(boardMode(flyers, d("2026-12-26"))).toBe("campaign");
     expect(boardMode([{ ...fl("v", "2026-10-01", "2026-10-31"), archiviato: true }], d("2026-10-15"))).toBe("campaign");
     expect(boardMode([fl("v", "2026-10-01", "2026-10-31")], d("2026-11-01"))).toBe("campaign");
   });

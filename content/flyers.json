@@ -1,5 +1,33 @@
 [
   {
+    "id": "natale-buffet-2026",
+    "titolo": "Natale 2026: sconto -50% e buffet",
+    "validoDal": "2026-12-16",
+    "validoAl": "2026-12-25",
+    "negozi": [
+      "prato",
+      "sesto-fiorentino"
+    ],
+    "pagine": [
+      {
+        "src": "/uploads/flyers/home-co-natale-buffet-2026-1.webp",
+        "alt": "Volantino Natale 2026, pagina 1: dal 16 dicembre sconto -50% su tutti i prodotti di Natale, ad eccezione degli articoli che beneficiano già di uno sconto superiore. Prato, viale Marconi 38, e Sesto Fiorentino, via G. Leopardi 66"
+      },
+      {
+        "src": "/uploads/flyers/home-co-natale-buffet-2026-2.webp",
+        "alt": "Volantino Natale 2026, pagina 2: il 19 dicembre fantastico buffet per ringraziare tutti i nostri clienti, dalle 16:30 alle 18:30. Prato, viale Marconi 38, e Sesto Fiorentino, via G. Leopardi 66"
+      }
+    ],
+    "pdf": "/uploads/flyers/home-co-natale-buffet-2026.pdf",
+    "pdfDimensione": "1,8 MB",
+    "copertina": {
+      "src": "/uploads/flyers/home-co-natale-buffet-2026-1.webp",
+      "alt": "Copertina del volantino Home & Co. Natale 2026: dal 16 dicembre sconto -50% su tutti i prodotti di Natale a Prato e Sesto Fiorentino"
+    },
+    "provvisorio": false,
+    "mostraInHome": false
+  },
+  {
     "id": "natale-2026",
     "titolo": "Volantino Natale 2026",
     "validoDal": "2026-12-02",

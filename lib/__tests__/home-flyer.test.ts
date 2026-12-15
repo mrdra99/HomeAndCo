@@ -39,9 +39,19 @@ describe("volantino in home: quale mostrare", () => {
     expect(homeFlyer(all, new Date("2026-12-01T22:59:59Z"))?.status).toBe("upcoming");
     expect(homeFlyer(all, new Date("2026-12-01T23:00:00Z"))).toMatchObject({ status: "current", flyer: { id: "natale-2026" } });
     expect(homeFlyer(all, new Date("2026-12-11T22:59:59Z"))?.status).toBe("current");
-    expect(homeFlyer(all, new Date("2026-12-11T23:00:00Z"))).toBeNull();
+    expect(homeFlyer(all, new Date("2026-12-11T23:00:00Z"))).toMatchObject({ status: "upcoming", flyer: { id: "natale-buffet-2026" } });
     expect(archivedFlyers(all, d("2026-11-25")).map((f) => f.id)).toContain("sesto-ottobre-2026");
     expect(archivedFlyers(all, d("2026-12-12")).map((f) => f.id)).toContain("natale-2026");
+  });
+  it("unisce fronte e retro di Natale in un solo volantino di Prato e Sesto, dal 16 dicembre", () => {
+    const all = FlyerSchema.array().parse(flyersJson);
+    const buffet = all.find((f) => f.id === "natale-buffet-2026")!;
+    expect(buffet.pagine).toHaveLength(2);
+    expect(buffet.negozi).toEqual(["prato", "sesto-fiorentino"]);
+    expect(homeFlyer(all, new Date("2026-12-15T22:59:59Z"))?.status).toBe("upcoming");
+    expect(homeFlyer(all, new Date("2026-12-15T23:00:00Z"))).toMatchObject({ status: "current", flyer: { id: "natale-buffet-2026" } });
+    expect(homeFlyer(all, new Date("2026-12-25T23:00:00Z"))).toBeNull();
+    expect(archivedFlyers(all, d("2026-12-26")).map((f) => f.id)).toContain("natale-buffet-2026");
   });
   it("non prolunga le offerte e non ripropone ottobre dopo un'edizione successiva", () => {
     const october = fl("ottobre", "2026-10-23", "2026-11-01", { inPrimoPiano: true });
@@ -52,11 +62,11 @@ describe("volantino in home: quale mostrare", () => {
   });
   it("l'aggiornamento del popup non cambia i riquadri della home precedente", () => {
     const all = FlyerSchema.array().parse(flyersJson);
-    for (const date of ["2026-11-25", "2026-12-02", "2026-12-12"]) {
+    for (const date of ["2026-11-25", "2026-12-02", "2026-12-12", "2026-12-16"]) {
       expect(homeFlyer(flyersForHome(all), d(date))).toMatchObject({ status: "latest", flyer: { id: "sesto-ottobre-2026" } });
       expect(archivedFlyers(all, d(date)).map((f) => f.id)).toContain("sesto-ottobre-2026");
     }
-    expect(flyersForHome(all).some((f) => f.id === "natale-2026")).toBe(false);
+    expect(flyersForHome(all).some((f) => f.id === "natale-2026" || f.id === "natale-buffet-2026")).toBe(false);
   });
 });
 
