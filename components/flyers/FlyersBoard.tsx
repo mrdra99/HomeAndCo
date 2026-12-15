@@ -242,7 +242,7 @@ export function FlyersBoard({ flyers, buildDate, storeNames, social, whatsappHre
               </div>
               {/* Desktop: scheda con i dati veri dell'edizione (pagine, date, negozi, PDF), nessun dato inventato. */}
               {copy.scheda && (
-                <div className="hidden self-stretch rounded-[var(--radius-xl)] border border-brand-blue-100 bg-sand p-7 lg:flex lg:flex-col lg:justify-center">
+                <div className="hidden rounded-[var(--radius-xl)] border border-brand-blue-100 bg-sand p-7 lg:flex lg:flex-col lg:self-center">
                   <p className="text-sm font-extrabold uppercase tracking-wider text-brand-blue-700">{copy.scheda.titolo}</p>
                   <dl className="mt-5 flex flex-col gap-5">
                   {selected.pagine.length > 0 && (
